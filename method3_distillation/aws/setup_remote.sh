@@ -2,7 +2,7 @@
 # One-time setup on a fresh g5.xlarge (Deep Learning Base OSS Nvidia Driver AMI, Ubuntu 22.04), run from the
 # repo root after it is rsynced to ~/btm: a venv with the README's pinned torch, then the models and pool.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 if ! command -v uv >/dev/null && [ ! -x ~/.local/bin/uv ]; then
   python3 -m pip install --user -q uv 2>/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
 fi

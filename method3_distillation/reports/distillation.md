@@ -25,7 +25,7 @@ $$\mathcal{L} = \alpha\,\mathrm{CE}(y, p_s) + (1-\alpha)\,\mathrm{KL}\!\left(p_{
   `torch.compile`, seed 0.
 - **Control:** the same script with α = 1, which is plain next-token training on the same data
   pipeline. It runs for the **same wall-clock**, i.e. the same A10G-hours.
-- **Recipe:** `solutions/distill.py`, one script from the provided files to the output directory. Its
+- **Recipe:** `method3_distillation/distill.py`, one script from the provided files to the output directory. Its
   defaults are the final settings (α = 0, 2,222 steps).
 
 ## Results
@@ -107,10 +107,10 @@ the held-out pool, never dev.
 ## Reproducing
 
 ```
-python3 solutions/distill.py --out runs/distill     # final recipe, ~1 h 40 m on a g5.xlarge
-python3 code/create_submission.py runs/distill      # dev 3.0174
-python3 tools/report.py                             # this table and plot (needs eval/*.npz from tools/eval_windows.py)
+python3 method3_distillation/distill.py --out runs/distill     # final recipe, ~1 h 40 m on a g5.xlarge
+python3 code/create_submission.py runs/distill                 # dev 3.0174
+python3 method3_distillation/tools/report.py                   # this table and plot (needs eval/*.npz from method3_distillation/tools/eval_windows.py)
 ```
 
-`aws/run_all.sh` runs the whole experiment (baselines, probes, ablations, final, control, scoring). The
+`method3_distillation/aws/run_all.sh` runs the whole experiment (baselines, probes, ablations, final, control, scoring). The
 instance was up from 06:09 to 10:59 UTC: 4.83 on-demand g5.xlarge hours, about $4.90.

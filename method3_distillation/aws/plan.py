@@ -1,10 +1,10 @@
 """
-Helper for aws/run_all.sh: throughput probes, step sizing from measured throughput, and choosing alpha.
+Helper for method3_distillation/aws/run_all.sh: throughput probes, step sizing from measured throughput, and choosing alpha.
 
-    python3 aws/plan.py probe              # short no-save runs of distill.py -> runs/plan.json
-    python3 aws/plan.py flags              # --micro-batch N [--compile], as chosen by the probes
-    python3 aws/plan.py steps 0.5 100      # optimizer steps that fill 100 minutes of training at alpha 0.5
-    python3 aws/plan.py pick               # the distillation alpha (0 or 0.5) with the lowest held-out loss
+    python3 method3_distillation/aws/plan.py probe              # short no-save runs of distill.py -> runs/plan.json
+    python3 method3_distillation/aws/plan.py flags              # --micro-batch N --[no-]compile, as chosen by the probes
+    python3 method3_distillation/aws/plan.py steps 0.5 100      # optimizer steps that fill 100 minutes of training at alpha 0.5
+    python3 method3_distillation/aws/plan.py pick               # the distillation alpha (0 or 0.5) with the lowest held-out loss
 
 Choosing alpha uses only the held-out tail of the pool (never dev).
 """
@@ -14,7 +14,7 @@ import os
 import subprocess
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PLAN = os.path.join(ROOT, "runs", "plan.json")
 TOKENS_PER_STEP = 32 * 2048
 PROBE_STEPS = 25
@@ -23,10 +23,9 @@ PROBE_STEPS = 25
 def run_probe(alpha, compile_, micro_batch):
     """Steady tokens/s of a short no-save run, or None if it failed (for example out of memory)."""
     out = os.path.join(ROOT, "runs", f"probe_a{alpha}_c{int(compile_)}_mb{micro_batch}")
-    cmd = [sys.executable, os.path.join(ROOT, "solutions", "distill.py"), "--out", out, "--alpha", str(alpha),
-           "--steps", str(PROBE_STEPS), "--micro-batch", str(micro_batch), "--no-save", "--log-every", "5"]
-    if compile_:
-        cmd.append("--compile")
+    cmd = [sys.executable, os.path.join(ROOT, "method3_distillation", "distill.py"), "--out", out, "--alpha", str(alpha),
+           "--steps", str(PROBE_STEPS), "--micro-batch", str(micro_batch), "--no-save", "--log-every", "5",
+           "--compile" if compile_ else "--no-compile"]
     try:
         subprocess.run(cmd, check=True, timeout=600, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
     except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
@@ -62,7 +61,7 @@ def main():
         return probe()
     plan = json.load(open(PLAN))
     if cmd == "flags":
-        print(f"--micro-batch {plan['micro_batch']}" + (" --compile" if plan["compile"] else ""))
+        print(f"--micro-batch {plan['micro_batch']} {'--compile' if plan['compile'] else '--no-compile'}")
     elif cmd == "steps":
         alpha, minutes = float(sys.argv[2]), float(sys.argv[3])
         tps = plan["tokens_per_s"]["ce" if alpha >= 1 else "distill"]

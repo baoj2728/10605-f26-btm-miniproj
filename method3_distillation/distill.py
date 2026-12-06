@@ -9,7 +9,7 @@ alpha = 1 is plain next-token training on the same data (the compute-matched con
 then not loaded. The last --holdout tokens of each pool file are never trained on, so they can be used to
 choose alpha without touching dev.
 
-    python3 solutions/distill.py --out runs/distill      # the final recipe: ~100 min on a g5.xlarge (A10G)
+    python3 method3_distillation/distill.py --out runs/distill      # the final recipe: ~100 min on a g5.xlarge (A10G)
     python3 code/create_submission.py runs/distill
 
 The defaults are the final recipe's settings, chosen in earlier experiments: alpha = 0 (pure distillation;

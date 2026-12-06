@@ -3,9 +3,9 @@ Per-window losses for paired bootstrap intervals. Same computation as create_sub
 (non-overlapping 2,048-token windows, mean next-token cross-entropy in nats, bf16 autocast on CUDA), but it
 keeps every window's loss instead of only the mean.
 
-    python3 tools/eval_windows.py runs/distill --out runs/distill/eval/dev.json             # an output dir
-    python3 tools/eval_windows.py models/generalist.bin --out runs/baselines/generalist.json  # a checkpoint
-    python3 tools/eval_windows.py runs/abl_a0.5 --split heldout --windows 128 --out ...      # held-out pool tail
+    python3 method3_distillation/tools/eval_windows.py runs/distill --out runs/distill/eval/dev.json             # an output dir
+    python3 method3_distillation/tools/eval_windows.py models/generalist.bin --out runs/baselines/generalist.json  # a checkpoint
+    python3 method3_distillation/tools/eval_windows.py runs/abl_a0.5 --split heldout --windows 128 --out ...      # held-out pool tail
 
 Writes <out> (JSON: per-domain means and the mean over domains) and <out minus .json>.npz (per-window
 losses, one array per domain). Run one model per process: it imports that model's model_def.py.
@@ -21,7 +21,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "code"))
 import create_submission as cs  # noqa: E402  reuse logits_of, T, VOCAB, DOMAINS
 import data  # noqa: E402

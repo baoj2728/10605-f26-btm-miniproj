@@ -4,7 +4,7 @@ mean, perplexity, loss difference vs the generalist with a paired bootstrap 95% 
 parameters, active parameters, training A10G-hours), the alpha ablations, distill vs control, and a plot
 of dev loss against training compute.
 
-    python3 tools/report.py            # reads runs/, writes reports/results.json, results.md, dev_loss_vs_compute.png
+    python3 method3_distillation/tools/report.py            # reads runs/, writes method3_distillation/reports/results.json, results.md, dev_loss_vs_compute.png
 """
 
 import glob
@@ -14,8 +14,8 @@ import os
 
 import numpy as np
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RUNS, OUT = os.path.join(ROOT, "runs"), os.path.join(ROOT, "reports")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+RUNS, OUT = os.path.join(ROOT, "runs"), os.path.join(ROOT, "method3_distillation", "reports")
 DOMAINS = ["math", "code", "medicine", "history"]
 B = 10_000  # bootstrap resamples
 
