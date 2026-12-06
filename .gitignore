@@ -3,3 +3,5 @@ pool/
 runs/
 __pycache__/
 submission.zip
+.venv/
+dev_text/
