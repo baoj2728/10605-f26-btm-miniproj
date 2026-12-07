@@ -1,6 +1,6 @@
 # Method 1: Top-1 Causal-EMA Routed SVD-LoRA
 
-Combines the four domain experts (`math`, `code`, `medicine`, `history`) into a sparse routed model built on `models/generalist.bin`. Each of the 48 transformer block linear layers (`attn.c_attn`, `attn.c_proj`, `mlp.c_fc`, `mlp.c_proj`) holds four rank-128 LoRA adapters initialized via truncated SVD of $(W_{\text{expert}} - W_{\text{generalist}})$, dispatched per token by a per-block causal EMA-smoothed top-1 router ($\alpha_{\text{EMA}} = 0.9$) with a straight-through estimator (~200M total parameters, ~142.4M active per token).
+Combines the four domain experts (`math`, `code`, `medicine`, `history`) into a sparse routed model built on `models/generalist.bin`. Each of the 48 transformer block linear layers (`attn.c_attn`, `attn.c_proj`, `mlp.c_fc`, `mlp.c_proj`) holds four rank-128 LoRA adapters initialized via truncated SVD of $(W_{\text{expert}} - W_{\text{generalist}})$, dispatched per token by a per-block causal EMA-smoothed top-1 router ($\alpha_{\text{EMA}} = 0.98$) with a straight-through estimator (~200M total parameters, ~142.4M active per token).
 
 ## Folder Layout
 
@@ -8,7 +8,8 @@ Combines the four domain experts (`math`, `code`, `medicine`, `history`) into a 
 method1_svd_lora/
 ├── README.md              # Overview and run/eval commands
 ├── svd_lora_model_def.py  # Routed SVD-LoRA GPT-2 architecture and load_model()
-└── train_svd_lora.py      # SVD init + 2-stage training (router warmup, then joint fine-tuning)
+├── train_svd_lora.py      # SVD init + 2-stage training (router warmup, then joint fine-tuning)
+└── submission_log.py      # Log File for Submission training run
 ```
 
 ## Training Stages
