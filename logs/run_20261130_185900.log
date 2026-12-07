@@ -1,0 +1,31 @@
+=== 2026-11-30 18:59:00 start in /home/ubuntu/10605-f26-btm-miniproj ===
+NVIDIA A10G, 595.112.07, 23028 MiB
+
+=== 2026-11-30 18:59:01 run: python3 solutions/aim_merge.py --eval holdout --out runs/aim2_default ===
+[    0.0s] settings: {"out": "runs/aim2_default", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.03, "omega": 0.0, "emb_mode": "contrastive", "emb_strength": 0.25, "emb_power": 2.0, "other_strength": 0.0, "balance": "none", "expert_weights": "1,1,1,1", "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[    3.0s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[    6.6s] token counts: 49999 of 50304 embedding rows seen in the pools; p(domain | token) ** 2.0
+[   29.2s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   31.7s] AIM on 48 matrices; mean share of change held back 0.256
+[   31.9s] saved runs/aim2_default/model.bin and model_def.py
+Traceback (most recent call last):
+  File "/home/ubuntu/10605-f26-btm-miniproj/solutions/aim_merge.py", line 291, in <module>
+    main()
+  File "/home/ubuntu/10605-f26-btm-miniproj/solutions/aim_merge.py", line 281, in main
+    losses = window_losses(model, tokens, args.batch, args.device)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/10605-f26-btm-miniproj/solutions/aim_merge.py", line 159, in window_losses
+    loss = F.cross_entropy(logits[..., :VOCAB].float().reshape(-1, VOCAB), y.reshape(-1), reduction="none")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/venv/lib/python3.12/site-packages/torch/nn/functional.py", line 3504, in cross_entropy
+    return torch._C._nn.cross_entropy_loss(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.07 GiB. GPU 0 has a total capacity of 22.06 GiB of which 2.99 GiB is free. Process 3723 has 12.08 GiB memory in use. Including non-PyTorch memory, this process has 6.97 GiB memory in use. Of the allocated memory 5.09 GiB is allocated by PyTorch, and 1.59 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+!!! solution failed: runs/aim2_default
+
+=== 2026-11-30 18:59:43 run: python3 solutions/aim_merge.py --eval holdout --out runs/aim2_legacy_s0.05_w0 --strength 0.05 --omega 0 --emb-mode full --emb-strength 0.05 --other-strength 0.05 ===
+[    0.0s] settings: {"out": "runs/aim2_legacy_s0.05_w0", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.05, "omega": 0.0, "emb_mode": "full", "emb_strength": 0.05, "emb_power": 2.0, "other_strength": 0.05, "balance": "none", "expert_weights": "1,1,1,1", "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[   10.7s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist

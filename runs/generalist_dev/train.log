@@ -1,0 +1,4 @@
+[    0.0s] settings: {"out": "runs/generalist_dev", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.0, "omega": 0.0, "emb_mode": "contrastive", "emb_strength": 0.0, "emb_power": 2.0, "other_strength": 0.0, "balance": "none", "expert_weights": "1,1,0.25,1", "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "dev", "device": "cuda"}
+[    5.0s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[    6.9s] saved runs/generalist_dev/model.bin and model_def.py
+[   46.0s] dev loss: math 3.1415 code 3.1689 medicine 2.7868 history 3.5248 mean 3.1555

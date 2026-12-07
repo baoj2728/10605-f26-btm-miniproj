@@ -1,0 +1,58 @@
+=== 2026-11-30 19:24:04 start in /home/ubuntu/10605-f26-btm-miniproj ===
+NVIDIA A10G, 595.112.07, 23028 MiB
+
+=== 2026-11-30 19:24:05 run: python3 solutions/aim_merge.py --out runs/aim_final --eval dev ===
+[    0.0s] settings: {"out": "runs/aim_final", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.03, "omega": 0.0, "emb_mode": "contrastive", "emb_strength": 0.25, "emb_power": 2.0, "other_strength": 0.0, "balance": "none", "expert_weights": "1,1,0.25,1", "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "dev", "device": "cuda"}
+[   10.7s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[   11.5s] token counts: 49999 of 50304 embedding rows seen in the pools; p(domain | token) ** 2.0
+[   23.0s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   25.1s] AIM on 48 matrices; mean share of change held back 0.256
+[   25.3s] saved runs/aim_final/model.bin and model_def.py
+[   64.0s] dev loss: math 3.1277 code 3.1487 medicine 2.7941 history 3.5089 mean 3.1449
+=== 2026-11-30 19:25:11 submission: runs/aim_final (66s to build) ===
+submission  2026-11-30 19:25 UTC | runs/aim_final | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1277 | code 3.1487 | medicine 2.7941 | history 3.5089 | mean 3.1449
+valid
+RESULT {"data": "dev", "losses": {"math": 3.127726411446929, "code": 3.148733761161566, "medicine": 2.7940952759236097, "history": 3.508907711133361}, "mean": 3.1448657899163663, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/aim_final/submission.log
+
+=== 2026-11-30 19:25:55 run: python3 solutions/aim_merge.py --out runs/aim_final_rerun ===
+[    0.0s] settings: {"out": "runs/aim_final_rerun", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.03, "omega": 0.0, "emb_mode": "contrastive", "emb_strength": 0.25, "emb_power": 2.0, "other_strength": 0.0, "balance": "none", "expert_weights": "1,1,0.25,1", "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "none", "device": "cuda"}
+[    8.6s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[   11.2s] token counts: 49999 of 50304 embedding rows seen in the pools; p(domain | token) ** 2.0
+[   22.6s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   24.7s] AIM on 48 matrices; mean share of change held back 0.256
+[   24.9s] saved runs/aim_final_rerun/model.bin and model_def.py
+=== 2026-11-30 19:26:22 submission: runs/aim_final_rerun (27s to build) ===
+submission  2026-11-30 19:26 UTC | runs/aim_final_rerun | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1277 | code 3.1487 | medicine 2.7941 | history 3.5089 | mean 3.1449
+valid
+RESULT {"data": "dev", "losses": {"math": 3.127726411446929, "code": 3.148733761161566, "medicine": 2.7940952759236097, "history": 3.508907711133361}, "mean": 3.1448657899163663, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/aim_final_rerun/submission.log
+
+=== 2026-11-30 19:27:07 run: python3 solutions/aim_merge.py --out runs/generalist_dev --strength 0 --emb-strength 0 --eval dev ===
+[    0.0s] settings: {"out": "runs/generalist_dev", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.0, "omega": 0.0, "emb_mode": "contrastive", "emb_strength": 0.0, "emb_power": 2.0, "other_strength": 0.0, "balance": "none", "expert_weights": "1,1,0.25,1", "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "dev", "device": "cuda"}
+[    5.0s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[    6.9s] saved runs/generalist_dev/model.bin and model_def.py
+[   46.0s] dev loss: math 3.1415 code 3.1689 medicine 2.7868 history 3.5248 mean 3.1555
+=== 2026-11-30 19:27:55 submission: runs/generalist_dev (48s to build) ===
+submission  2026-11-30 19:27 UTC | runs/generalist_dev | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1415 | code 3.1689 | medicine 2.7868 | history 3.5248 | mean 3.1555
+valid
+RESULT {"data": "dev", "losses": {"math": 3.1415457241237164, "code": 3.1688645742833614, "medicine": 2.7867973260581493, "history": 3.5247698314487934}, "mean": 3.155494363978505, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/generalist_dev/submission.log
+
+=== summary ===
+runs/aim_final  RESULT {"data": "dev", "losses": {"math": 3.127726411446929, "code": 3.148733761161566, "medicine": 2.7940952759236097, "history": 3.508907711133361}, "mean": 3.1448657899163663, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+runs/aim_final_rerun  RESULT {"data": "dev", "losses": {"math": 3.127726411446929, "code": 3.148733761161566, "medicine": 2.7940952759236097, "history": 3.508907711133361}, "mean": 3.1448657899163663, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+runs/generalist_dev  RESULT {"data": "dev", "losses": {"math": 3.1415457241237164, "code": 3.1688645742833614, "medicine": 2.7867973260581493, "history": 3.5247698314487934}, "mean": 3.155494363978505, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+log: logs/run_20261130_192404.log
