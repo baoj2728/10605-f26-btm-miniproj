@@ -31,7 +31,7 @@ def parse_args():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--out", required=True, help="output directory")
     p.add_argument("--rank", type=int, default=128, help="SVD-LoRA rank per expert")
-    p.add_argument("--ema-alpha", type=float, default=0.9, help="causal EMA decay for router")
+    p.add_argument("--ema-alpha", type=float, default=0.98, help="causal EMA decay for router")
     p.add_argument("--router-steps", type=int, default=150, help="Stage 1: router-only warmup steps")
     p.add_argument("--joint-steps", type=int, default=1200, help="Stage 2: joint fine-tuning steps")
     p.add_argument("--batch-size", type=int, default=32, help="sequences of 2,048 tokens per step")
