@@ -1,0 +1,30 @@
+=== 2026-11-30 06:04:11 start in /home/ubuntu/10605-f26-btm-miniproj ===
+NVIDIA A10G, 595.112.07, 23028 MiB
+=== downloading data ===
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files:   9%|▉         | 1/11 [00:02<00:21,  2.16s/it]Fetching 11 files:  18%|█▊        | 2/11 [00:09<00:44,  4.95s/it]Fetching 11 files:  27%|██▋       | 3/11 [00:12<00:34,  4.27s/it]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 11 files:  45%|████▌     | 5/11 [00:13<00:12,  2.04s/it]Fetching 11 files:  55%|█████▍    | 6/11 [00:13<00:08,  1.63s/it]Fetching 11 files:  64%|██████▎   | 7/11 [00:16<00:07,  1.80s/it]Fetching 11 files:  73%|███████▎  | 8/11 [00:16<00:04,  1.44s/it]Fetching 11 files:  91%|█████████ | 10/11 [00:16<00:00,  1.19it/s]Fetching 11 files: 100%|██████████| 11/11 [00:16<00:00,  1.54s/it]
+release ok: models/, pool/, dev/ and code/ all match MANIFEST.sha256
+
+=== 2026-11-30 06:04:32 run: python3 solutions/aim_merge.py --out runs/aim --eval holdout ===
+[    0.0s] settings: {"out": "runs/aim", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.5, "omega": 0.4, "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[    1.5s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[   28.5s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   28.6s] AIM on 48 matrices; mean share of change held back 0.153
+[   28.8s] saved runs/aim/model.bin and model_def.py
+[   66.0s] holdout loss: math 3.5712 code 3.6169 medicine 4.2453 history 4.5077 mean 3.9853
+=== 2026-11-30 06:05:41 submission: runs/aim (69s to build) ===
+submission  2026-11-30 06:05 UTC | runs/aim | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.5655 | code 3.7267 | medicine 4.1717 | history 4.4388 | mean 3.9757
+valid
+RESULT {"data": "dev", "losses": {"math": 3.5654713232070208, "code": 3.7266850993037224, "medicine": 4.171705214306712, "history": 4.438815381377935}, "mean": 3.9756692545488477, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/aim/submission.log
+
+=== summary ===
+runs/aim  RESULT {"data": "dev", "losses": {"math": 3.5654713232070208, "code": 3.7266850993037224, "medicine": 4.171705214306712, "history": 4.438815381377935}, "mean": 3.9756692545488477, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+log: logs/run_20261130_060411.log
+
+=== 2026-11-30 06:06:24 shutting down in 3 minutes (cancel: sudo shutdown -c) ===
+Shutdown scheduled for Mon 2026-11-30 06:09:24 UTC, use 'shutdown -c' to cancel.

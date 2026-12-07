@@ -1,0 +1,244 @@
+=== 2026-11-30 19:00:10 start in /home/ubuntu/10605-f26-btm-miniproj ===
+NVIDIA A10G, 595.112.07, 23028 MiB
+
+=== 2026-11-30 19:00:12 run: python3 solutions/aim_merge.py --eval holdout --out runs/aim2_default ===
+[    0.0s] settings: {"out": "runs/aim2_default", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.03, "omega": 0.0, "emb_mode": "contrastive", "emb_strength": 0.25, "emb_power": 2.0, "other_strength": 0.0, "balance": "none", "expert_weights": "1,1,1,1", "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[    6.4s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[    7.9s] token counts: 49999 of 50304 embedding rows seen in the pools; p(domain | token) ** 2.0
+[   19.7s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   21.9s] AIM on 48 matrices; mean share of change held back 0.256
+[   23.0s] saved runs/aim2_default/model.bin and model_def.py
+[   61.8s] holdout loss: math 3.1186 code 3.0507 medicine 2.8322 history 3.5659 mean 3.1419
+=== 2026-11-30 19:01:17 submission: runs/aim2_default (65s to build) ===
+submission  2026-11-30 19:01 UTC | runs/aim2_default | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1299 | code 3.1515 | medicine 2.7936 | history 3.5110 | mean 3.1465
+valid
+RESULT {"data": "dev", "losses": {"math": 3.129908425733447, "code": 3.151451675221324, "medicine": 2.793600158765912, "history": 3.5109748002141714}, "mean": 3.1464837649837136, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/aim2_default/submission.log
+
+=== 2026-11-30 19:02:02 run: python3 solutions/aim_merge.py --eval holdout --out runs/aim2_legacy_s0.05_w0 --strength 0.05 --omega 0 --emb-mode full --emb-strength 0.05 --other-strength 0.05 ===
+[    0.0s] settings: {"out": "runs/aim2_legacy_s0.05_w0", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.05, "omega": 0.0, "emb_mode": "full", "emb_strength": 0.05, "emb_power": 2.0, "other_strength": 0.05, "balance": "none", "expert_weights": "1,1,1,1", "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[   10.9s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[   22.9s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   25.0s] AIM on 48 matrices; mean share of change held back 0.256
+[   25.2s] saved runs/aim2_legacy_s0.05_w0/model.bin and model_def.py
+[   64.3s] holdout loss: math 3.1275 code 3.0757 medicine 2.8592 history 3.5976 mean 3.1650
+=== 2026-11-30 19:03:11 submission: runs/aim2_legacy_s0.05_w0 (69s to build) ===
+submission  2026-11-30 19:03 UTC | runs/aim2_legacy_s0.05_w0 | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1372 | code 3.1771 | medicine 2.8204 | history 3.5410 | mean 3.1689
+valid
+RESULT {"data": "dev", "losses": {"math": 3.1372038703411818, "code": 3.177071016281843, "medicine": 2.8203788362443447, "history": 3.5409641452133656}, "mean": 3.168904467020184, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/aim2_legacy_s0.05_w0/submission.log
+
+=== 2026-11-30 19:03:56 run: python3 solutions/aim_merge.py --eval holdout --out runs/aim2_emb_only --strength 0 ===
+[    0.0s] settings: {"out": "runs/aim2_emb_only", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.0, "omega": 0.0, "emb_mode": "contrastive", "emb_strength": 0.25, "emb_power": 2.0, "other_strength": 0.0, "balance": "none", "expert_weights": "1,1,1,1", "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[   10.9s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[   12.5s] token counts: 49999 of 50304 embedding rows seen in the pools; p(domain | token) ** 2.0
+[   14.4s] saved runs/aim2_emb_only/model.bin and model_def.py
+[   54.6s] holdout loss: math 3.1237 code 3.0561 medicine 2.8284 history 3.5691 mean 3.1443
+=== 2026-11-30 19:04:53 submission: runs/aim2_emb_only (57s to build) ===
+submission  2026-11-30 19:04 UTC | runs/aim2_emb_only | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1353 | code 3.1572 | medicine 2.7899 | history 3.5140 | mean 3.1491
+valid
+RESULT {"data": "dev", "losses": {"math": 3.1353324875235558, "code": 3.1572466995567083, "medicine": 2.789948722347617, "history": 3.5139903891831636}, "mean": 3.149129574652761, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/aim2_emb_only/submission.log
+
+=== 2026-11-30 19:05:38 run: python3 solutions/aim_merge.py --eval holdout --out runs/aim2_emb_only_s0.1_p1 --strength 0 --emb-strength 0.1 --emb-power 1 ===
+[    0.0s] settings: {"out": "runs/aim2_emb_only_s0.1_p1", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.0, "omega": 0.0, "emb_mode": "contrastive", "emb_strength": 0.1, "emb_power": 1.0, "other_strength": 0.0, "balance": "none", "expert_weights": "1,1,1,1", "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[    7.9s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[    9.0s] token counts: 49999 of 50304 embedding rows seen in the pools; p(domain | token) ** 1.0
+[   11.0s] saved runs/aim2_emb_only_s0.1_p1/model.bin and model_def.py
+[   50.3s] holdout loss: math 3.1235 code 3.0602 medicine 2.8259 history 3.5731 mean 3.1457
+=== 2026-11-30 19:06:30 submission: runs/aim2_emb_only_s0.1_p1 (52s to build) ===
+submission  2026-11-30 19:06 UTC | runs/aim2_emb_only_s0.1_p1 | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1350 | code 3.1616 | medicine 2.7876 | history 3.5175 | mean 3.1504
+valid
+RESULT {"data": "dev", "losses": {"math": 3.134987883269787, "code": 3.1615991964936256, "medicine": 2.787646474316716, "history": 3.517535699531436}, "mean": 3.150442313402891, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/aim2_emb_only_s0.1_p1/submission.log
+
+=== 2026-11-30 19:07:15 run: python3 solutions/aim_merge.py --eval holdout --out runs/aim2_emb_s0.15 --emb-strength 0.15 ===
+[    0.0s] settings: {"out": "runs/aim2_emb_s0.15", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.03, "omega": 0.0, "emb_mode": "contrastive", "emb_strength": 0.15, "emb_power": 2.0, "other_strength": 0.0, "balance": "none", "expert_weights": "1,1,1,1", "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[    8.8s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[    9.9s] token counts: 49999 of 50304 embedding rows seen in the pools; p(domain | token) ** 2.0
+[   21.4s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   23.5s] AIM on 48 matrices; mean share of change held back 0.256
+[   23.7s] saved runs/aim2_emb_s0.15/model.bin and model_def.py
+[   62.3s] holdout loss: math 3.1205 code 3.0551 medicine 2.8282 history 3.5692 mean 3.1432
+=== 2026-11-30 19:08:19 submission: runs/aim2_emb_s0.15 (64s to build) ===
+submission  2026-11-30 19:08 UTC | runs/aim2_emb_s0.15 | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1319 | code 3.1560 | medicine 2.7898 | history 3.5140 | mean 3.1479
+valid
+RESULT {"data": "dev", "losses": {"math": 3.1318641006946564, "code": 3.1560347843915224, "medicine": 2.7897736839950085, "history": 3.513977326452732}, "mean": 3.14791247388348, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/aim2_emb_s0.15/submission.log
+
+=== 2026-11-30 19:09:04 run: python3 solutions/aim_merge.py --eval holdout --out runs/aim2_emb_p3 --emb-power 3 ===
+[    0.0s] settings: {"out": "runs/aim2_emb_p3", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.03, "omega": 0.0, "emb_mode": "contrastive", "emb_strength": 0.25, "emb_power": 3.0, "other_strength": 0.0, "balance": "none", "expert_weights": "1,1,1,1", "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[   10.8s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[   12.0s] token counts: 49999 of 50304 embedding rows seen in the pools; p(domain | token) ** 3.0
+[   23.5s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   25.5s] AIM on 48 matrices; mean share of change held back 0.256
+[   25.7s] saved runs/aim2_emb_p3/model.bin and model_def.py
+[   65.4s] holdout loss: math 3.1218 code 3.0539 medicine 2.8313 history 3.5676 mean 3.1436
+=== 2026-11-30 19:10:13 submission: runs/aim2_emb_p3 (69s to build) ===
+submission  2026-11-30 19:10 UTC | runs/aim2_emb_p3 | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1333 | code 3.1548 | medicine 2.7927 | history 3.5126 | mean 3.1484
+valid
+RESULT {"data": "dev", "losses": {"math": 3.133315959945321, "code": 3.15484481677413, "medicine": 2.7927390784025192, "history": 3.512617204338312}, "mean": 3.1483792648650706, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/aim2_emb_p3/submission.log
+
+=== 2026-11-30 19:10:57 run: python3 solutions/aim_merge.py --eval holdout --out runs/aim2_lin0.02 --strength 0.02 ===
+[    0.0s] settings: {"out": "runs/aim2_lin0.02", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.02, "omega": 0.0, "emb_mode": "contrastive", "emb_strength": 0.25, "emb_power": 2.0, "other_strength": 0.0, "balance": "none", "expert_weights": "1,1,1,1", "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[   12.5s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[   13.4s] token counts: 49999 of 50304 embedding rows seen in the pools; p(domain | token) ** 2.0
+[   24.9s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   26.9s] AIM on 48 matrices; mean share of change held back 0.256
+[   27.1s] saved runs/aim2_lin0.02/model.bin and model_def.py
+[   65.6s] holdout loss: math 3.1196 code 3.0516 medicine 2.8303 history 3.5663 mean 3.1420
+=== 2026-11-30 19:12:05 submission: runs/aim2_lin0.02 (68s to build) ===
+submission  2026-11-30 19:12 UTC | runs/aim2_lin0.02 | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1310 | code 3.1525 | medicine 2.7916 | history 3.5114 | mean 3.1466
+valid
+RESULT {"data": "dev", "losses": {"math": 3.1309838593006134, "code": 3.152548985555768, "medicine": 2.7916288878768682, "history": 3.511365018785}, "mean": 3.1466316878795624, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/aim2_lin0.02/submission.log
+
+=== 2026-11-30 19:12:50 run: python3 solutions/aim_merge.py --eval holdout --out runs/aim2_lin0.05 --strength 0.05 ===
+[    0.0s] settings: {"out": "runs/aim2_lin0.05", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.05, "omega": 0.0, "emb_mode": "contrastive", "emb_strength": 0.25, "emb_power": 2.0, "other_strength": 0.0, "balance": "none", "expert_weights": "1,1,1,1", "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[   10.9s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[   11.7s] token counts: 49999 of 50304 embedding rows seen in the pools; p(domain | token) ** 2.0
+[   23.1s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   25.2s] AIM on 48 matrices; mean share of change held back 0.256
+[   25.4s] saved runs/aim2_lin0.05/model.bin and model_def.py
+[   64.2s] holdout loss: math 3.1187 code 3.0513 medicine 2.8382 history 3.5670 mean 3.1438
+=== 2026-11-30 19:13:56 submission: runs/aim2_lin0.05 (66s to build) ===
+submission  2026-11-30 19:14 UTC | runs/aim2_lin0.05 | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1298 | code 3.1519 | medicine 2.7995 | history 3.5122 | mean 3.1483
+valid
+RESULT {"data": "dev", "losses": {"math": 3.129759330302477, "code": 3.151871142908931, "medicine": 2.799502281472087, "history": 3.512230321764946}, "mean": 3.14834076911211, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/aim2_lin0.05/submission.log
+
+=== 2026-11-30 19:14:41 run: python3 solutions/aim_merge.py --eval holdout --out runs/aim2_w1 --omega 1 ===
+[    0.0s] settings: {"out": "runs/aim2_w1", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.03, "omega": 1.0, "emb_mode": "contrastive", "emb_strength": 0.25, "emb_power": 2.0, "other_strength": 0.0, "balance": "none", "expert_weights": "1,1,1,1", "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[   10.8s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[   11.7s] token counts: 49999 of 50304 embedding rows seen in the pools; p(domain | token) ** 2.0
+[   13.7s] saved runs/aim2_w1/model.bin and model_def.py
+[   52.2s] holdout loss: math 3.1187 code 3.0512 medicine 2.8391 history 3.5676 mean 3.1441
+=== 2026-11-30 19:15:35 submission: runs/aim2_w1 (54s to build) ===
+submission  2026-11-30 19:15 UTC | runs/aim2_w1 | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1297 | code 3.1519 | medicine 2.8004 | history 3.5128 | mean 3.1487
+valid
+RESULT {"data": "dev", "losses": {"math": 3.129701344296336, "code": 3.151861159130931, "medicine": 2.800352554768324, "history": 3.512772871181369}, "mean": 3.14867198234424, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/aim2_w1/submission.log
+
+=== 2026-11-30 19:16:20 run: python3 solutions/aim_merge.py --eval holdout --out runs/aim2_w0.4 --omega 0.4 ===
+[    0.0s] settings: {"out": "runs/aim2_w0.4", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.03, "omega": 0.4, "emb_mode": "contrastive", "emb_strength": 0.25, "emb_power": 2.0, "other_strength": 0.0, "balance": "none", "expert_weights": "1,1,1,1", "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[    8.6s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[    9.4s] token counts: 49999 of 50304 embedding rows seen in the pools; p(domain | token) ** 2.0
+[   20.8s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   22.9s] AIM on 48 matrices; mean share of change held back 0.153
+[   23.1s] saved runs/aim2_w0.4/model.bin and model_def.py
+[   61.3s] holdout loss: math 3.1182 code 3.0504 medicine 2.8345 history 3.5661 mean 3.1423
+=== 2026-11-30 19:17:23 submission: runs/aim2_w0.4 (63s to build) ===
+submission  2026-11-30 19:17 UTC | runs/aim2_w0.4 | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1293 | code 3.1510 | medicine 2.7957 | history 3.5113 | mean 3.1469
+valid
+RESULT {"data": "dev", "losses": {"math": 3.129342908039689, "code": 3.1510478165000677, "medicine": 2.7957475539296865, "history": 3.511276153847575}, "mean": 3.1468536080792546, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/aim2_w0.4/submission.log
+
+=== 2026-11-30 19:18:07 run: python3 solutions/aim_merge.py --eval holdout --out runs/aim2_emb_full --emb-mode full --emb-strength 0.03 ===
+[    0.0s] settings: {"out": "runs/aim2_emb_full", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.03, "omega": 0.0, "emb_mode": "full", "emb_strength": 0.03, "emb_power": 2.0, "other_strength": 0.0, "balance": "none", "expert_weights": "1,1,1,1", "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[   10.8s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[   22.5s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   24.6s] AIM on 48 matrices; mean share of change held back 0.256
+[   24.7s] saved runs/aim2_emb_full/model.bin and model_def.py
+[   63.1s] holdout loss: math 3.1244 code 3.0672 medicine 2.8398 history 3.5865 mean 3.1545
+=== 2026-11-30 19:19:13 submission: runs/aim2_emb_full (66s to build) ===
+submission  2026-11-30 19:19 UTC | runs/aim2_emb_full | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1351 | code 3.1686 | medicine 2.8012 | history 3.5302 | mean 3.1588
+valid
+RESULT {"data": "dev", "losses": {"math": 3.135140225291252, "code": 3.1686401031911373, "medicine": 2.801231309771538, "history": 3.5302117113023996}, "mean": 3.1588058373890817, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/aim2_emb_full/submission.log
+
+=== 2026-11-30 19:19:57 run: python3 solutions/aim_merge.py --eval holdout --out runs/aim2_balance_layer --balance norm-layer ===
+[    0.0s] settings: {"out": "runs/aim2_balance_layer", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.03, "omega": 0.0, "emb_mode": "contrastive", "emb_strength": 0.25, "emb_power": 2.0, "other_strength": 0.0, "balance": "norm-layer", "expert_weights": "1,1,1,1", "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[   10.8s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[   11.6s] token counts: 49999 of 50304 embedding rows seen in the pools; p(domain | token) ** 2.0
+[   23.1s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   25.3s] AIM on 48 matrices; mean share of change held back 0.256
+[   25.5s] saved runs/aim2_balance_layer/model.bin and model_def.py
+[   64.0s] holdout loss: math 3.1196 code 3.0531 medicine 2.8328 history 3.5655 mean 3.1427
+=== 2026-11-30 19:21:04 submission: runs/aim2_balance_layer (67s to build) ===
+submission  2026-11-30 19:21 UTC | runs/aim2_balance_layer | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1309 | code 3.1540 | medicine 2.7941 | history 3.5106 | mean 3.1474
+valid
+RESULT {"data": "dev", "losses": {"math": 3.130852023139596, "code": 3.1539507880806923, "medicine": 2.794082263484597, "history": 3.5106017664074898}, "mean": 3.147371710278094, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/aim2_balance_layer/submission.log
+
+=== 2026-11-30 19:21:49 run: python3 solutions/aim_merge.py --eval holdout --out runs/aim2_ew_med0.25 --expert-weights 1,1,0.25,1 ===
+[    0.0s] settings: {"out": "runs/aim2_ew_med0.25", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.03, "omega": 0.0, "emb_mode": "contrastive", "emb_strength": 0.25, "emb_power": 2.0, "other_strength": 0.0, "balance": "none", "expert_weights": "1,1,0.25,1", "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[   10.4s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[   11.4s] token counts: 49999 of 50304 embedding rows seen in the pools; p(domain | token) ** 2.0
+[   22.9s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   25.0s] AIM on 48 matrices; mean share of change held back 0.256
+[   25.2s] saved runs/aim2_ew_med0.25/model.bin and model_def.py
+[   63.5s] holdout loss: math 3.1163 code 3.0480 medicine 2.8327 history 3.5637 mean 3.1402
+=== 2026-11-30 19:22:55 submission: runs/aim2_ew_med0.25 (66s to build) ===
+submission  2026-11-30 19:22 UTC | runs/aim2_ew_med0.25 | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1277 | code 3.1487 | medicine 2.7941 | history 3.5089 | mean 3.1449
+valid
+RESULT {"data": "dev", "losses": {"math": 3.127726411446929, "code": 3.148733761161566, "medicine": 2.7940952759236097, "history": 3.508907711133361}, "mean": 3.1448657899163663, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/aim2_ew_med0.25/submission.log
+
+=== summary ===
+runs/aim2_default  RESULT {"data": "dev", "losses": {"math": 3.129908425733447, "code": 3.151451675221324, "medicine": 2.793600158765912, "history": 3.5109748002141714}, "mean": 3.1464837649837136, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+runs/aim2_legacy_s0.05_w0  RESULT {"data": "dev", "losses": {"math": 3.1372038703411818, "code": 3.177071016281843, "medicine": 2.8203788362443447, "history": 3.5409641452133656}, "mean": 3.168904467020184, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+runs/aim2_emb_only  RESULT {"data": "dev", "losses": {"math": 3.1353324875235558, "code": 3.1572466995567083, "medicine": 2.789948722347617, "history": 3.5139903891831636}, "mean": 3.149129574652761, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+runs/aim2_emb_only_s0.1_p1  RESULT {"data": "dev", "losses": {"math": 3.134987883269787, "code": 3.1615991964936256, "medicine": 2.787646474316716, "history": 3.517535699531436}, "mean": 3.150442313402891, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+runs/aim2_emb_s0.15  RESULT {"data": "dev", "losses": {"math": 3.1318641006946564, "code": 3.1560347843915224, "medicine": 2.7897736839950085, "history": 3.513977326452732}, "mean": 3.14791247388348, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+runs/aim2_emb_p3  RESULT {"data": "dev", "losses": {"math": 3.133315959945321, "code": 3.15484481677413, "medicine": 2.7927390784025192, "history": 3.512617204338312}, "mean": 3.1483792648650706, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+runs/aim2_lin0.02  RESULT {"data": "dev", "losses": {"math": 3.1309838593006134, "code": 3.152548985555768, "medicine": 2.7916288878768682, "history": 3.511365018785}, "mean": 3.1466316878795624, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+runs/aim2_lin0.05  RESULT {"data": "dev", "losses": {"math": 3.129759330302477, "code": 3.151871142908931, "medicine": 2.799502281472087, "history": 3.512230321764946}, "mean": 3.14834076911211, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+runs/aim2_w1  RESULT {"data": "dev", "losses": {"math": 3.129701344296336, "code": 3.151861159130931, "medicine": 2.800352554768324, "history": 3.512772871181369}, "mean": 3.14867198234424, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+runs/aim2_w0.4  RESULT {"data": "dev", "losses": {"math": 3.129342908039689, "code": 3.1510478165000677, "medicine": 2.7957475539296865, "history": 3.511276153847575}, "mean": 3.1468536080792546, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+runs/aim2_emb_full  RESULT {"data": "dev", "losses": {"math": 3.135140225291252, "code": 3.1686401031911373, "medicine": 2.801231309771538, "history": 3.5302117113023996}, "mean": 3.1588058373890817, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+runs/aim2_balance_layer  RESULT {"data": "dev", "losses": {"math": 3.130852023139596, "code": 3.1539507880806923, "medicine": 2.794082263484597, "history": 3.5106017664074898}, "mean": 3.147371710278094, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+runs/aim2_ew_med0.25  RESULT {"data": "dev", "losses": {"math": 3.127726411446929, "code": 3.148733761161566, "medicine": 2.7940952759236097, "history": 3.508907711133361}, "mean": 3.1448657899163663, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+log: logs/run_20261130_190010.log

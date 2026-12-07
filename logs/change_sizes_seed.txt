@@ -1,0 +1,25 @@
+changes relative to the seed
+model           norm     rel  share             attn              mlp            embed        norm+bias
+-------------------------------------------------------------------------------------------------------
+math         201.748  0.5102  26.7%   28.497 (  2%)   33.952 (  3%)  181.665 ( 81%)   75.731 ( 14%)
+code         207.234  0.5240  28.2%   28.877 (  2%)   34.456 (  3%)  188.518 ( 83%)   73.387 ( 13%)
+medicine     185.123  0.4681  22.5%   26.715 (  2%)   31.434 (  3%)  162.999 ( 78%)   77.459 ( 18%)
+history      185.245  0.4684  22.5%   27.357 (  2%)   33.103 (  3%)  161.850 ( 76%)   79.221 ( 18%)
+generalist   162.182  0.4101          23.761 (  2%)   27.019 (  3%)  136.131 ( 70%)   80.477 ( 25%)
+rel = change norm / reference norm; share = share of the experts' summed squared norms; parts: norm (share of the model's squared norm)
+
+cosine similarity, whole model
+                  math       code   medicine    history generalist
+math             1.000      0.770      0.698      0.684      0.728
+code             0.770      1.000      0.672      0.642      0.697
+medicine         0.698      0.672      1.000      0.674      0.788
+history          0.684      0.642      0.674      1.000      0.744
+generalist       0.728      0.697      0.788      0.744      1.000
+
+cosine similarity, hidden linear matrices only
+                  math       code   medicine    history generalist
+math             1.000      0.656      0.591      0.598      0.647
+code             0.656      1.000      0.588      0.588      0.651
+medicine         0.591      0.588      1.000      0.618      0.723
+history          0.598      0.588      0.618      1.000      0.682
+generalist       0.647      0.651      0.723      0.682      1.000

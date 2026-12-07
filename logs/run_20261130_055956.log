@@ -1,0 +1,9 @@
+=== 2026-11-30 05:59:56 start in /home/ubuntu/10605-f26-btm-miniproj ===
+NVIDIA A10G, 595.112.07, 23028 MiB
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'torch'
+PyTorch sees no GPU: check nvidia-smi and torch==2.10.0. Not running anything.
+
+=== 2026-11-30 05:59:56 shutting down in 3 minutes (cancel: sudo shutdown -c) ===
+Shutdown scheduled for Mon 2026-11-30 06:02:56 UTC, use 'shutdown -c' to cancel.

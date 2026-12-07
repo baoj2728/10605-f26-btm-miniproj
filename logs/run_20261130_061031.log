@@ -1,0 +1,177 @@
+=== 2026-11-30 06:10:31 start in /home/ubuntu/10605-f26-btm-miniproj ===
+NVIDIA A10G, 595.112.07, 23028 MiB
+
+=== 2026-11-30 06:10:33 run: python3 solutions/aim_merge.py --out runs/aim_s0 --strength 0 --omega 1.0 --eval holdout ===
+[    0.0s] settings: {"out": "runs/aim_s0", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.0, "omega": 1.0, "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[    1.5s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[    3.1s] saved runs/aim_s0/model.bin and model_def.py
+[   40.3s] holdout loss: math 3.1297 code 3.0672 medicine 2.8251 history 3.5806 mean 3.1507
+=== 2026-11-30 06:11:15 submission: runs/aim_s0 (42s to build) ===
+submission  2026-11-30 06:11 UTC | runs/aim_s0 | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1415 | code 3.1689 | medicine 2.7868 | history 3.5248 | mean 3.1555
+valid
+RESULT {"data": "dev", "losses": {"math": 3.1415457241237164, "code": 3.1688645742833614, "medicine": 2.7867973260581493, "history": 3.5247698314487934}, "mean": 3.155494363978505, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/aim_s0/submission.log
+
+=== 2026-11-30 06:11:59 run: python3 solutions/aim_merge.py --out runs/aim_s0.05_w0 --strength 0.05 --omega 0 --eval holdout ===
+[    0.0s] settings: {"out": "runs/aim_s0.05_w0", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.05, "omega": 0.0, "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[    1.5s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[   13.8s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   14.0s] AIM on 48 matrices; mean share of change held back 0.256
+[   14.2s] saved runs/aim_s0.05_w0/model.bin and model_def.py
+[   51.2s] holdout loss: math 3.1275 code 3.0757 medicine 2.8592 history 3.5976 mean 3.1650
+=== 2026-11-30 06:12:52 submission: runs/aim_s0.05_w0 (53s to build) ===
+submission  2026-11-30 06:12 UTC | runs/aim_s0.05_w0 | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1372 | code 3.1771 | medicine 2.8204 | history 3.5410 | mean 3.1689
+valid
+RESULT {"data": "dev", "losses": {"math": 3.1372038703411818, "code": 3.177071016281843, "medicine": 2.8203788362443447, "history": 3.5409641452133656}, "mean": 3.168904467020184, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/aim_s0.05_w0/submission.log
+
+=== 2026-11-30 06:13:36 run: python3 solutions/aim_merge.py --out runs/aim_s0.05_w0.4 --strength 0.05 --omega 0.4 --eval holdout ===
+[    0.0s] settings: {"out": "runs/aim_s0.05_w0.4", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.05, "omega": 0.4, "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[    1.5s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[   13.8s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   14.0s] AIM on 48 matrices; mean share of change held back 0.153
+[   14.2s] saved runs/aim_s0.05_w0.4/model.bin and model_def.py
+[   51.1s] holdout loss: math 3.1283 code 3.0773 medicine 2.8623 history 3.5992 mean 3.1668
+=== 2026-11-30 06:14:29 submission: runs/aim_s0.05_w0.4 (53s to build) ===
+submission  2026-11-30 06:14 UTC | runs/aim_s0.05_w0.4 | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1378 | code 3.1787 | medicine 2.8234 | history 3.5427 | mean 3.1706
+valid
+RESULT {"data": "dev", "losses": {"math": 3.1378011722117662, "code": 3.1787022035568953, "medicine": 2.823423935100436, "history": 3.542670490220189}, "mean": 3.1706494502723217, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/aim_s0.05_w0.4/submission.log
+
+=== 2026-11-30 06:15:12 run: python3 solutions/aim_merge.py --out runs/aim_s0.05_w1.0 --strength 0.05 --omega 1.0 --eval holdout ===
+[    0.0s] settings: {"out": "runs/aim_s0.05_w1.0", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.05, "omega": 1.0, "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[    1.5s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[    3.1s] saved runs/aim_s0.05_w1.0/model.bin and model_def.py
+[   40.2s] holdout loss: math 3.1322 code 3.0831 medicine 2.8703 history 3.6044 mean 3.1725
+=== 2026-11-30 06:15:55 submission: runs/aim_s0.05_w1.0 (43s to build) ===
+submission  2026-11-30 06:15 UTC | runs/aim_s0.05_w1.0 | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1414 | code 3.1845 | medicine 2.8313 | history 3.5480 | mean 3.1763
+valid
+RESULT {"data": "dev", "losses": {"math": 3.1414414290338755, "code": 3.1845403108745813, "medicine": 2.831285234540701, "history": 3.547968853265047}, "mean": 3.176308956928551, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/aim_s0.05_w1.0/submission.log
+
+=== 2026-11-30 06:16:38 run: python3 solutions/aim_merge.py --out runs/aim_s0.1_w0 --strength 0.1 --omega 0 --eval holdout ===
+[    0.0s] settings: {"out": "runs/aim_s0.1_w0", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.1, "omega": 0.0, "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[    1.5s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[   13.8s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   14.0s] AIM on 48 matrices; mean share of change held back 0.256
+[   14.2s] saved runs/aim_s0.1_w0/model.bin and model_def.py
+[   51.1s] holdout loss: math 3.1463 code 3.1085 medicine 2.9429 history 3.6468 mean 3.2111
+=== 2026-11-30 06:17:31 submission: runs/aim_s0.1_w0 (53s to build) ===
+submission  2026-11-30 06:17 UTC | runs/aim_s0.1_w0 | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1533 | code 3.2099 | medicine 2.9022 | history 3.5893 | mean 3.2137
+valid
+RESULT {"data": "dev", "losses": {"math": 3.1532524451613426, "code": 3.2098522298038006, "medicine": 2.9022265039384365, "history": 3.5893219467252493}, "mean": 3.2136632814072073, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/aim_s0.1_w0/submission.log
+
+=== 2026-11-30 06:18:15 run: python3 solutions/aim_merge.py --out runs/aim_s0.1_w0.4 --strength 0.1 --omega 0.4 --eval holdout ===
+[    0.0s] settings: {"out": "runs/aim_s0.1_w0.4", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.1, "omega": 0.4, "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[    1.5s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[   13.8s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   14.0s] AIM on 48 matrices; mean share of change held back 0.153
+[   14.1s] saved runs/aim_s0.1_w0.4/model.bin and model_def.py
+[   51.1s] holdout loss: math 3.1510 code 3.1152 medicine 2.9528 history 3.6527 mean 3.2179
+=== 2026-11-30 06:19:08 submission: runs/aim_s0.1_w0.4 (53s to build) ===
+submission  2026-11-30 06:19 UTC | runs/aim_s0.1_w0.4 | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1577 | code 3.2167 | medicine 2.9118 | history 3.5953 | mean 3.2204
+valid
+RESULT {"data": "dev", "losses": {"math": 3.15766722522676, "code": 3.216678336262703, "medicine": 2.9117640759795904, "history": 3.595309942960739}, "mean": 3.220354895107448, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/aim_s0.1_w0.4/submission.log
+
+=== 2026-11-30 06:19:52 run: python3 solutions/aim_merge.py --out runs/aim_s0.1_w1.0 --strength 0.1 --omega 1.0 --eval holdout ===
+[    0.0s] settings: {"out": "runs/aim_s0.1_w1.0", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.1, "omega": 1.0, "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[    1.5s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[    3.1s] saved runs/aim_s0.1_w1.0/model.bin and model_def.py
+[   40.2s] holdout loss: math 3.1654 code 3.1349 medicine 2.9770 history 3.6699 mean 3.2368
+=== 2026-11-30 06:20:34 submission: runs/aim_s0.1_w1.0 (42s to build) ===
+submission  2026-11-30 06:20 UTC | runs/aim_s0.1_w1.0 | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1716 | code 3.2369 | medicine 2.9353 | history 3.6125 | mean 3.2391
+valid
+RESULT {"data": "dev", "losses": {"math": 3.1716150231659412, "code": 3.23687993735075, "medicine": 2.935320135205984, "history": 3.612508784979582}, "mean": 3.2390809701755643, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/aim_s0.1_w1.0/submission.log
+
+=== 2026-11-30 06:21:17 run: python3 solutions/aim_merge.py --out runs/aim_s0.15_w0 --strength 0.15 --omega 0 --eval holdout ===
+[    0.0s] settings: {"out": "runs/aim_s0.15_w0", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.15, "omega": 0.0, "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[    1.5s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[   13.8s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   13.9s] AIM on 48 matrices; mean share of change held back 0.256
+[   14.4s] saved runs/aim_s0.15_w0/model.bin and model_def.py
+[   51.3s] holdout loss: math 3.1811 code 3.1602 medicine 3.0705 history 3.7235 mean 3.2838
+=== 2026-11-30 06:22:11 submission: runs/aim_s0.15_w0 (54s to build) ===
+submission  2026-11-30 06:22 UTC | runs/aim_s0.15_w0 | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1850 | code 3.2616 | medicine 3.0263 | history 3.6647 | mean 3.2844
+valid
+RESULT {"data": "dev", "losses": {"math": 3.1850397419184446, "code": 3.2616422343999147, "medicine": 3.0262882076203823, "history": 3.6646940410137177}, "mean": 3.284416056238115, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/aim_s0.15_w0/submission.log
+
+=== 2026-11-30 06:22:54 run: python3 solutions/aim_merge.py --out runs/aim_s0.15_w0.4 --strength 0.15 --omega 0.4 --eval holdout ===
+[    0.0s] settings: {"out": "runs/aim_s0.15_w0.4", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.15, "omega": 0.4, "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[    1.5s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[   13.8s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   13.9s] AIM on 48 matrices; mean share of change held back 0.153
+Traceback (most recent call last):
+  File "/home/ubuntu/10605-f26-btm-miniproj/solutions/aim_merge.py", line 228, in <module>
+    main()
+  File "/home/ubuntu/10605-f26-btm-miniproj/solutions/aim_merge.py", line 203, in main
+    gpt.write_checkpoint(os.path.join(args.out, "model.bin"), seed_header, merged)
+  File "/home/ubuntu/10605-f26-btm-miniproj/code/gpt.py", line 163, in write_checkpoint
+    f.write(t.to(dtype).view(torch.int16 if dtype == torch.bfloat16 else torch.int32).numpy().tobytes())
+OSError: [Errno 28] No space left on device
+!!! solution failed: runs/aim_s0.15_w0.4
+
+=== 2026-11-30 06:23:10 run: python3 solutions/aim_merge.py --out runs/aim_s0.15_w1.0 --strength 0.15 --omega 1.0 --eval holdout ===
+[    0.0s] settings: {"out": "runs/aim_s0.15_w1.0", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.15, "omega": 1.0, "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[    1.5s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+Traceback (most recent call last):
+  File "/home/ubuntu/10605-f26-btm-miniproj/solutions/aim_merge.py", line 228, in <module>
+    main()
+  File "/home/ubuntu/10605-f26-btm-miniproj/solutions/aim_merge.py", line 203, in main
+    gpt.write_checkpoint(os.path.join(args.out, "model.bin"), seed_header, merged)
+  File "/home/ubuntu/10605-f26-btm-miniproj/code/gpt.py", line 163, in write_checkpoint
+    f.write(t.to(dtype).view(torch.int16 if dtype == torch.bfloat16 else torch.int32).numpy().tobytes())
+OSError: [Errno 28] No space left on device
+!!! solution failed: runs/aim_s0.15_w1.0
+
+=== 2026-11-30 06:23:15 run: python3 solutions/aim_merge.py --out runs/aim_s0.25_w0 --strength 0.25 --omega 0 --eval holdout ===
+[    0.0s] settings: {"out": "runs/aim_s0.25_w0", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.25, "omega": 0.0, "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[    1.5s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[   13.8s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   13.9s] AIM on 48 matrices; mean share of change held back 0.256
+Traceback (most recent call last):
+  File "/home/ubuntu/10605-f26-btm-miniproj/solutions/aim_merge.py", line 228, in <module>
+    main()
+  File "/home/ubuntu/10605-f26-btm-miniproj/solutions/aim_merge.py", line 203, in main
+    gpt.write_checkpoint(os.path.join(args.out, "model.bin"), seed_header, merged)
+  File "/home/ubuntu/10605-f26-btm-miniproj/code/gpt.py", line 163, in write_checkpoint
+    f.write(t.to(dtype).view(torch.int16 if dtype == torch.bfloat16 else torch.int32).numpy().tobytes())
+OSError: [Errno 28] No space left on device
+!!! solution failed: runs/aim_s0.25_w0
+
+=== 2026-11-30 06:23:31 run: python3 solutions/aim_merge.py --out runs/aim_s0.25_w0.4 --strength 0.25 --omega 0.4 --e

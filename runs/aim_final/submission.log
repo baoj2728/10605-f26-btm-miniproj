@@ -1,0 +1,7 @@
+submission  2026-11-30 19:25 UTC | runs/aim_final | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1277 | code 3.1487 | medicine 2.7941 | history 3.5089 | mean 3.1449
+valid
+RESULT {"data": "dev", "losses": {"math": 3.127726411446929, "code": 3.148733761161566, "medicine": 2.7940952759236097, "history": 3.508907711133361}, "mean": 3.1448657899163663, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}

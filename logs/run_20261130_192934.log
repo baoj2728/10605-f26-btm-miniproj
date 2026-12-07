@@ -1,0 +1,100 @@
+=== 2026-11-30 19:29:34 start in /home/ubuntu/10605-f26-btm-miniproj ===
+NVIDIA A10G, 595.112.07, 23028 MiB
+
+=== 2026-11-30 19:29:36 run: python3 solutions/aim_merge.py --eval holdout --out runs/abl_saliency_experts_mean --saliency experts --combine mean ===
+[    0.0s] settings: {"out": "runs/abl_saliency_experts_mean", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.03, "omega": 0.0, "emb_mode": "contrastive", "emb_strength": 0.25, "emb_power": 2.0, "other_strength": 0.0, "balance": "none", "expert_weights": "1,1,0.25,1", "anchor": "generalist", "reference": "generalist", "saliency": "experts", "combine": "mean", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[    4.6s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[    6.5s] token counts: 49999 of 50304 embedding rows seen in the pools; p(domain | token) ** 2.0
+[   21.6s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   23.7s] AIM on 48 matrices; mean share of change held back 0.264
+[   23.9s] saved runs/abl_saliency_experts_mean/model.bin and model_def.py
+[   60.8s] holdout loss: math 3.1164 code 3.0480 medicine 2.8323 history 3.5636 mean 3.1401
+=== 2026-11-30 19:30:38 submission: runs/abl_saliency_experts_mean (62s to build) ===
+submission  2026-11-30 19:30 UTC | runs/abl_saliency_experts_mean | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1277 | code 3.1487 | medicine 2.7937 | history 3.5088 | mean 3.1448
+valid
+RESULT {"data": "dev", "losses": {"math": 3.127745933830738, "code": 3.1487380545586348, "medicine": 2.793730065226555, "history": 3.508792567998171}, "mean": 3.1447516554035246, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/abl_saliency_experts_mean/submission.log
+
+=== 2026-11-30 19:31:22 run: python3 solutions/aim_merge.py --eval holdout --out runs/abl_saliency_experts_max --saliency experts --combine max ===
+[    0.0s] settings: {"out": "runs/abl_saliency_experts_max", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.03, "omega": 0.0, "emb_mode": "contrastive", "emb_strength": 0.25, "emb_power": 2.0, "other_strength": 0.0, "balance": "none", "expert_weights": "1,1,0.25,1", "anchor": "generalist", "reference": "generalist", "saliency": "experts", "combine": "max", "power": 1.0, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[    1.5s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[    2.2s] token counts: 49999 of 50304 embedding rows seen in the pools; p(domain | token) ** 2.0
+[   17.3s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   19.4s] AIM on 48 matrices; mean share of change held back 0.286
+[   19.6s] saved runs/abl_saliency_experts_max/model.bin and model_def.py
+[   56.5s] holdout loss: math 3.1166 code 3.0483 medicine 2.8319 history 3.5638 mean 3.1402
+=== 2026-11-30 19:32:21 submission: runs/abl_saliency_experts_max (59s to build) ===
+submission  2026-11-30 19:32 UTC | runs/abl_saliency_experts_max | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1281 | code 3.1491 | medicine 2.7933 | history 3.5089 | mean 3.1449
+valid
+RESULT {"data": "dev", "losses": {"math": 3.1280635856091976, "code": 3.149103434756398, "medicine": 2.7933117281645536, "history": 3.508946420624852}, "mean": 3.1448562922887504, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/abl_saliency_experts_max/submission.log
+
+=== 2026-11-30 19:33:04 run: python3 solutions/aim_merge.py --eval holdout --out runs/abl_power0.5 --power 0.5 ===
+[    0.0s] settings: {"out": "runs/abl_power0.5", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.03, "omega": 0.0, "emb_mode": "contrastive", "emb_strength": 0.25, "emb_power": 2.0, "other_strength": 0.0, "balance": "none", "expert_weights": "1,1,0.25,1", "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 0.5, "aim_on": "all", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[    1.5s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[    2.2s] token counts: 49999 of 50304 embedding rows seen in the pools; p(domain | token) ** 2.0
+[   13.3s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   15.4s] AIM on 48 matrices; mean share of change held back 0.447
+[   15.6s] saved runs/abl_power0.5/model.bin and model_def.py
+[   52.5s] holdout loss: math 3.1179 code 3.0497 medicine 2.8303 history 3.5646 mean 3.1406
+=== 2026-11-30 19:33:59 submission: runs/abl_power0.5 (55s to build) ===
+submission  2026-11-30 19:34 UTC | runs/abl_power0.5 | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1295 | code 3.1506 | medicine 2.7918 | history 3.5097 | mean 3.1454
+valid
+RESULT {"data": "dev", "losses": {"math": 3.1294519267976284, "code": 3.150558849796653, "medicine": 2.791843781247735, "history": 3.5097186975181103}, "mean": 3.1453933138400316, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/abl_power0.5/submission.log
+
+=== 2026-11-30 19:34:43 run: python3 solutions/aim_merge.py --eval holdout --out runs/abl_aim_mlp --aim-on mlp ===
+[    0.0s] settings: {"out": "runs/abl_aim_mlp", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.03, "omega": 0.0, "emb_mode": "contrastive", "emb_strength": 0.25, "emb_power": 2.0, "other_strength": 0.0, "balance": "none", "expert_weights": "1,1,0.25,1", "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "mlp", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[    1.5s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[    2.2s] token counts: 49999 of 50304 embedding rows seen in the pools; p(domain | token) ** 2.0
+[   13.3s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   15.3s] AIM on 24 matrices; mean share of change held back 0.342
+[   15.5s] saved runs/abl_aim_mlp/model.bin and model_def.py
+[   52.4s] holdout loss: math 3.1158 code 3.0476 medicine 2.8332 history 3.5635 mean 3.1400
+=== 2026-11-30 19:35:37 submission: runs/abl_aim_mlp (54s to build) ===
+submission  2026-11-30 19:35 UTC | runs/abl_aim_mlp | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1272 | code 3.1483 | medicine 2.7946 | history 3.5087 | mean 3.1447
+valid
+RESULT {"data": "dev", "losses": {"math": 3.1271991785615683, "code": 3.1483211666345596, "medicine": 2.794624973088503, "history": 3.5086884163320065}, "mean": 3.1447084336541593, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/abl_aim_mlp/submission.log
+
+=== 2026-11-30 19:36:21 run: python3 solutions/aim_merge.py --eval holdout --out runs/abl_aim_attn --aim-on attn ===
+[    0.0s] settings: {"out": "runs/abl_aim_attn", "root": "/home/ubuntu/10605-f26-btm-miniproj", "strength": 0.03, "omega": 0.0, "emb_mode": "contrastive", "emb_strength": 0.25, "emb_power": 2.0, "other_strength": 0.0, "balance": "none", "expert_weights": "1,1,0.25,1", "anchor": "generalist", "reference": "generalist", "saliency": "anchor", "combine": "mean", "power": 1.0, "aim_on": "attn", "calib_windows": 128, "calib_len": 2048, "holdout_tokens": 1000000, "batch": 8, "seed": 0, "eval": "holdout", "device": "cuda"}
+[    1.5s] loaded seed, generalist and 4 experts; anchor=generalist reference=generalist
+[    2.2s] token counts: 49999 of 50304 embedding rows seen in the pools; p(domain | token) ** 2.0
+[   13.3s] calibration: 128 x 2048 tokens per domain, 48 layers
+[   15.1s] AIM on 24 matrices; mean share of change held back 0.169
+[   15.3s] saved runs/abl_aim_attn/model.bin and model_def.py
+[   52.2s] holdout loss: math 3.1152 code 3.0469 medicine 2.8393 history 3.5642 mean 3.1414
+=== 2026-11-30 19:37:15 submission: runs/abl_aim_attn (54s to build) ===
+submission  2026-11-30 19:37 UTC | runs/abl_aim_attn | NVIDIA A10G | torch 2.10.0+cu128
+parameters  125,226,240 (limit 300,000,000)
+active      about 123.5M parameters per token (matrix-multiply FLOPs / 2; limit 150M)
+causal      yes
+dev         math 3.1264 | code 3.1476 | medicine 2.8006 | history 3.5095 | mean 3.1460
+valid
+RESULT {"data": "dev", "losses": {"math": 3.126405466347933, "code": 3.1475659273564816, "medicine": 2.8005770165473223, "history": 3.5095449686050415}, "mean": 3.1460233447141945, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+wrote runs/abl_aim_attn/submission.log
+
+=== summary ===
+runs/abl_saliency_experts_mean  RESULT {"data": "dev", "losses": {"math": 3.127745933830738, "code": 3.1487380545586348, "medicine": 2.793730065226555, "history": 3.508792567998171}, "mean": 3.1447516554035246, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+runs/abl_saliency_experts_max  RESULT {"data": "dev", "losses": {"math": 3.1280635856091976, "code": 3.149103434756398, "medicine": 2.7933117281645536, "history": 3.508946420624852}, "mean": 3.1448562922887504, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+runs/abl_power0.5  RESULT {"data": "dev", "losses": {"math": 3.1294519267976284, "code": 3.150558849796653, "medicine": 2.791843781247735, "history": 3.5097186975181103}, "mean": 3.1453933138400316, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+runs/abl_aim_mlp  RESULT {"data": "dev", "losses": {"math": 3.1271991785615683, "code": 3.1483211666345596, "medicine": 2.794624973088503, "history": 3.5086884163320065}, "mean": 3.1447084336541593, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+runs/abl_aim_attn  RESULT {"data": "dev", "losses": {"math": 3.126405466347933, "code": 3.1475659273564816, "medicine": 2.8005770165473223, "history": 3.5095449686050415}, "mean": 3.1460233447141945, "parameters": 125226240, "active_parameters": 123532032, "causal": true, "valid": true}
+log: logs/run_20261130_192934.log
