@@ -1,9 +1,9 @@
 """
 Summarize the runs in a run_and_shutdown.sh log: one row per run, best dev score first.
 
-    python3 summarize_runs.py                         # the newest logs/run_*.log
-    python3 summarize_runs.py logs/run_20261130_*.log # one or more logs (later runs of a name win)
-    python3 summarize_runs.py --sort holdout --csv results.csv
+    python3 method2_aim_merge/summarize_runs.py                                         # the newest method2_aim_merge/logs/run_*.log
+    python3 method2_aim_merge/summarize_runs.py method2_aim_merge/logs/run_20261130_*.log # one or more logs (later runs of a name win)
+    python3 method2_aim_merge/summarize_runs.py --sort holdout --csv results.csv
 
 For each run it reads the command (settings), the build time (the "saved" line), the share of the
 change AIM held back, the held-out pool losses and the RESULT line from create_submission.py.
@@ -19,6 +19,8 @@ import re
 import shlex
 import sys
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
 DOMAINS = ["math", "code", "medicine", "history"]
 GENERALIST = 3.1555  # measured: aim_merge.py --strength 0 (the generalist), dev
 BASELINES = {"generalist": 3.156, "best expert": 3.331, "expert average": 3.516}
@@ -85,7 +87,10 @@ def parse_log(path):
 
 
 def fill_from_settings(run):
-    path = os.path.join(str(run.get("out", "")), "settings.json")
+    out_dir = str(run.get("out", ""))
+    path = os.path.join(out_dir, "settings.json")
+    if not os.path.isfile(path):
+        path = os.path.join(ROOT, out_dir, "settings.json")
     if os.path.isfile(path):
         saved = json.load(open(path))
         for k, v in saved.items():
@@ -105,15 +110,15 @@ def fmt(x, digits=4):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("logs", nargs="*", help="log files (default: the newest logs/run_*.log)")
+    p.add_argument("logs", nargs="*", help="log files (default: the newest method2_aim_merge/logs/run_*.log)")
     p.add_argument("--sort", choices=["dev", "holdout", "order"], default="dev")
     p.add_argument("--domains", action="store_true", help="also show per-domain dev losses")
     p.add_argument("--csv", help="also write every field to this CSV file")
     args = p.parse_args()
 
-    logs = args.logs or sorted(glob.glob("logs/run_*.log"), key=os.path.getmtime)[-1:]
+    logs = args.logs or sorted(glob.glob(os.path.join(HERE, "logs", "run_*.log")), key=os.path.getmtime)[-1:]
     if not logs:
-        sys.exit("no logs found: pass a log file, or run from the repo root")
+        sys.exit("no logs found: pass a log file, or check method2_aim_merge/logs/")
 
     by_out = {}
     for path in logs:

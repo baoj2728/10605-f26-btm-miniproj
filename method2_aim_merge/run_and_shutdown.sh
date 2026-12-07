@@ -2,20 +2,20 @@
 # Run the solutions, score each with create_submission.py, then shut the instance down 3 minutes later.
 #
 #   cd ~/10605-f26-btm-miniproj
-#   tmux new -s run './run_and_shutdown.sh'          # survives an SSH disconnect
-#   sudo shutdown -c                                 # cancel the shutdown during the 3-minute window
+#   tmux new -s run './method2_aim_merge/run_and_shutdown.sh'          # survives an SSH disconnect
+#   sudo shutdown -c                                                   # cancel the shutdown during the 3-minute window
 #
 # Edit the RUNS list below: each entry is "<output directory>|<command that writes it>".
 # The shutdown happens whether the runs succeed or fail (and if you Ctrl-C), so a broken run never
-# leaves the instance billing. Everything is logged to logs/run_<timestamp>.log.
+# leaves the instance billing. Everything is logged to method2_aim_merge/logs/run_<timestamp>.log.
 
 set -uo pipefail
 
-SHUTDOWN_MINUTES=${SHUTDOWN_MINUTES:-3}  # SHUTDOWN_MINUTES=none ./run_and_shutdown.sh keeps the instance up
-REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SHUTDOWN_MINUTES=${SHUTDOWN_MINUTES:-3}  # SHUTDOWN_MINUTES=none ./method2_aim_merge/run_and_shutdown.sh keeps the instance up
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO"
 
-A="python3 solutions/aim_merge.py --eval holdout"
+A="python3 method2_aim_merge/aim_merge.py --eval holdout"
 RUNS=(
   "runs/abl_saliency_experts_mean|$A --out runs/abl_saliency_experts_mean --saliency experts --combine mean"
   "runs/abl_saliency_experts_max|$A --out runs/abl_saliency_experts_max --saliency experts --combine max"
@@ -24,8 +24,8 @@ RUNS=(
   "runs/abl_aim_attn|$A --out runs/abl_aim_attn --aim-on attn"
 )
 
-mkdir -p logs
-LOG="logs/run_$(date +%Y%m%d_%H%M%S).log"
+mkdir -p method2_aim_merge/logs
+LOG="method2_aim_merge/logs/run_$(date +%Y%m%d_%H%M%S).log"
 exec > >(tee -a "$LOG") 2>&1
 
 schedule_shutdown() {

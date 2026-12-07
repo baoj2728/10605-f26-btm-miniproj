@@ -1,8 +1,8 @@
 """
 Activation-Informed Merging (AIM) of the four domain experts. No gradient training.
 
-    python3 solutions/aim_merge.py --out runs/aim                         # merge with the default settings
-    python3 solutions/aim_merge.py --out runs/aim --eval holdout          # also score on held-out pool text
+    python3 method2_aim_merge/aim_merge.py --out runs/aim                 # merge with the default settings
+    python3 method2_aim_merge/aim_merge.py --out runs/aim --eval holdout  # also score on held-out pool text
     python3 code/create_submission.py runs/aim                            # check and score on dev
 
 Procedure:

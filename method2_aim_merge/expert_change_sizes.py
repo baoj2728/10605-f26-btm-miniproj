@@ -2,8 +2,8 @@
 CPU diagnostic for merging: how big each model's change from a reference is, where it lives, and how
 the changes point relative to each other.
 
-    python3 expert_change_sizes.py                      # experts minus the generalist
-    python3 expert_change_sizes.py --reference seed     # experts and the generalist minus the seed
+    python3 method2_aim_merge/expert_change_sizes.py                      # experts minus the generalist
+    python3 method2_aim_merge/expert_change_sizes.py --reference seed     # experts and the generalist minus the seed
 
 Prints, per model: the norm of its whole change and of its attention / MLP / embedding / norm+bias parts,
 its share of the summed squared norms, then the pairwise cosine similarity of the whole changes (and of
@@ -16,7 +16,7 @@ import sys
 
 import torch
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "code"))
 import gpt  # noqa: E402
 

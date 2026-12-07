@@ -1,7 +1,7 @@
 # Activation-Informed Merging (AIM): full overview
 
-Third method of the group: training-free, a standalone merge of the four domain experts. One script,
-`solutions/aim_merge.py`, builds the model in about 25 s on one A10G.
+Method 2 of the group: training-free, a standalone merge of the four domain experts. One script,
+`method2_aim_merge/aim_merge.py`, builds the model in about 25 s on one A10G.
 
 ## Contents
 1. Result
@@ -63,7 +63,7 @@ Notation: `G` = generalist, `E_d` = expert d, `Δ_d = E_d − G`, expert weights
 4. **Save** in bf16 with `gpt.write_checkpoint` under the seed header (keeps the muP fields; without them the
    model scores about 9). `model_def.py` is `solutions/gpt_model_def.py`; the architecture is unchanged.
 
-Settings (all are the defaults of `aim_merge.py`):
+Settings (all are the defaults of `method2_aim_merge/aim_merge.py`):
 
 | Flag | Value | Meaning |
 |---|---|---|
@@ -101,7 +101,7 @@ The reason is algebraic: with reference = anchor = G, `G + s Σ_d (E_d − G) = 
 the line from the generalist to the expert average (3.516). (The strength 0.15 runs at ω 0.4 / 1 and the 0.25
 runs failed when the disk filled.)
 
-### 4.2 Diagnostics: where the experts' changes live (`expert_change_sizes.py`)
+### 4.2 Diagnostics: where the experts' changes live (`method2_aim_merge/expert_change_sizes.py`)
 
 Relative to the generalist:
 
@@ -232,17 +232,17 @@ it doubles the medicine loss increase); the source of the importance scores does
 
 | File | Purpose |
 |---|---|
-| `solutions/aim_merge.py` | the recipe; defaults = final settings; `--eval holdout|dev` writes per-window losses |
-| `run_and_shutdown.sh` | runs the `RUNS` list, scores each with `create_submission.py`, logs to `logs/`; `SHUTDOWN_MINUTES=none` keeps the instance up |
-| `summarize_runs.py` | table of runs from the logs (`--sort holdout`, `--domains`, `--csv`) |
-| `expert_change_sizes.py` | change sizes, per-part shares and cosine similarities (`--reference seed` adds the generalist) |
-| `logs/change_sizes_*.txt` | diagnostic output |
+| `method2_aim_merge/aim_merge.py` | the recipe; defaults = final settings; `--eval holdout\|dev` writes per-window losses |
+| `method2_aim_merge/run_and_shutdown.sh` | runs the `RUNS` list, scores each with `create_submission.py`, logs to `method2_aim_merge/logs/`; `SHUTDOWN_MINUTES=none` keeps the instance up |
+| `method2_aim_merge/summarize_runs.py` | table of runs from the logs (`--sort holdout`, `--domains`, `--csv`) |
+| `method2_aim_merge/expert_change_sizes.py` | change sizes, per-part shares and cosine similarities (`--reference seed` adds the generalist) |
+| `method2_aim_merge/logs/change_sizes_*.txt` | diagnostic output |
 | `runs/aim_final/` | final model, `dev_window_losses_*.npy`, `submission.log` |
 | `runs/generalist_dev/` | generalist with per-window dev losses (bootstrap baseline) |
 
-```
-python3 solutions/aim_merge.py --out runs/aim_final              # build (about 25 s)
-python3 code/create_submission.py runs/aim_final                 # check and score on dev
-python3 solutions/aim_merge.py --out runs/x --eval dev           # also write per-window dev losses
-python3 summarize_runs.py --sort holdout --domains logs/run_*.log
+```bash
+python3 method2_aim_merge/aim_merge.py --out runs/aim_final              # build (about 25 s)
+python3 code/create_submission.py runs/aim_final                         # check and score on dev
+python3 method2_aim_merge/aim_merge.py --out runs/x --eval dev           # also write per-window dev losses
+python3 method2_aim_merge/summarize_runs.py --sort holdout --domains method2_aim_merge/logs/run_*.log
 ```

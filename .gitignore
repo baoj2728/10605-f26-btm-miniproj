@@ -2,6 +2,9 @@ models/
 pool/
 runs/
 __pycache__/
+*.pyc
+.DS_Store
 submission.zip
 .venv/
 dev_text/
+overleaf/

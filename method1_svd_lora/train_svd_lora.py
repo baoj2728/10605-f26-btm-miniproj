@@ -1,7 +1,7 @@
 """
 End-to-end training script for Top-1 Causal-EMA Routed SVD-LoRA.
 
-    python3 solutions/train_svd_lora.py --out runs/svd_lora
+    python3 method1_svd_lora/train_svd_lora.py --out runs/svd_lora
     python3 code/create_submission.py runs/svd_lora
 """
 
@@ -16,8 +16,9 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path[:0] = [os.path.join(ROOT, "code"), os.path.join(ROOT, "solutions")]
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path[:0] = [os.path.join(ROOT, "code"), HERE]
 import data  # noqa: E402
 import gpt  # noqa: E402
 from svd_lora_model_def import SVDLoRAConfig, SVDLoRAGPT  # noqa: E402
@@ -211,7 +212,7 @@ def main():
     # 3. Save weights in bf16 to keep checkpoint compact, plus model_def.py
     state_bf16 = {k: v.to(torch.bfloat16).cpu() for k, v in model.state_dict().items()}
     torch.save({"config": asdict(cfg), "state_dict": state_bf16}, os.path.join(args.out, "model.pt"))
-    shutil.copy(os.path.join(ROOT, "solutions", "svd_lora_model_def.py"), os.path.join(args.out, "model_def.py"))
+    shutil.copy(os.path.join(HERE, "svd_lora_model_def.py"), os.path.join(args.out, "model_def.py"))
     log(f"saved {args.out}/model.pt and model_def.py ({time.time() - t_start:.0f}s total)")
 
 
